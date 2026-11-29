@@ -1,17 +1,25 @@
 /*import { useState } from "react";
 import { registerschema } from "../../components/formSchema/registerschema";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate,useLocation } from "react-router-dom";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import image from "../../assets/images.png";
 
 function Login() {
-  const navigate = useNavigate();
+   const navigate = useNavigate();
+   const regdata=location.state;
    const{register,handleSubmit,formState:{errors}}=useForm({resolver:zodResolver(registerschema)})
     function onSubmit2(data){
-        console.log(data)
-        alert("register Success");
-        navigate("/user/UserDashboard", { state: data });
+      if(regdata.username===data.username && regdata.email===data.email && regdata.password===data.password && Number(regdata.age)=== Number(data.age)){  
+          alert("Login Successful")
+          navigate("/user/UserDashboard",{state:logindata})
+       }
+       else
+       {
+        console.log("Invalid credentials")
+        console.log(logindata)
+        console.log(regdata)
+       }
 
     }
   
@@ -37,11 +45,11 @@ function Login() {
 }
 
 export default Login;*/
+
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import image from "../../assets/images.png";
-
-
+ 
 function Login() {
   const location=useLocation();
   const regdata=location.state;
@@ -78,9 +86,12 @@ function Login() {
   }
 
   return (
+    <div className="landing-container">
     <>
+      
    <h1 className="heading">Login Form</h1>
         <img src={image} className='image'/>
+       
        <form className="form" onSubmit={handleSubmit}  >
         USERNAME :
         <input type="text" className="name" required placeholder="Enter your UserName here" name="username"  onChange={handlechange}/>
@@ -94,7 +105,9 @@ function Login() {
          <button type="SUBMIT" className='bg-red-500'>Submit</button>
       </form>
       <div className="text-center mt-4"> <p>Don't have an Account</p><Link to="/user/Userregister" className="text-blue-500 hover:underline">Register Here</Link></div>
+    
         </>
+        </div>
   )
 }
 
