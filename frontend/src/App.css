@@ -1,4 +1,7 @@
 @import "tailwindcss";
+body{
+     background: linear-gradient(135deg, #f39494, #f4d1d1, #f39494);
+}
 .landing-container {
   min-height: 100vh;
   background: linear-gradient(135deg, #ffcccc, #fff0f0, #ffe0e0);
@@ -19,10 +22,10 @@
     
 }
 .form {
+  background: white;
   max-width: 400px;
   margin: 75px auto;
   padding: 12px;
-  border: 3px solid #1c0460;
   border-radius: 8px;
   display: flex;
   flex-direction: column;
