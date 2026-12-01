@@ -1,16 +1,54 @@
 const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema({
-    name: String,
-    email: String,
-    password: String,
-    age: Number
+    name:{
+       type:String,
+       minlength:[3,"Minimum Three Characters Required"],
+       required:true,
+       trim:true,
+    },
+    email:{
+       type:String,
+       minlength:[8,"Minimum Eight Characters Required"],
+       required:true,
+       trim:true,
+       lowercase:true,
+    },
+    password:{
+       type:String,
+       minlength:[8,"Minimum Length must be 8"],
+       required:true,
+    },
+    age:{
+       type:Number,
+       required:true,
+
+    }
 })
 const donorSchema = new mongoose.Schema({
-    name: String,
-    email: String,
-    password: String,
-    age: Number
+    name:{
+       type:String,
+       minlength:[3,"Minimum Three Characters Required"],
+       required:true,
+       trim:true,
+    },
+    email:{
+       type:String,
+       minlength:[8,"Minimum Eight Characters Required"],
+       required:true,
+       trim:true,
+       lowercase:true,
+    },
+    password:{
+       type:String,
+       minlength:[8,"Minimum Length must be 8"],
+       required:true,
+    },
+    age:{
+       type:Number,
+       required:true,
+
+    }
 })
 module.exports = {
   User: mongoose.model("User", userSchema),

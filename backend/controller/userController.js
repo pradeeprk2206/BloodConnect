@@ -1,14 +1,16 @@
-const { User, Donor } = require("../models/user")
-
+const { User} = require("../models/user")
+const { Donor }= require("../models/user")
+const bcrypt=require("bcrypt")
 const registerUser = async(req, res) =>{
-    try{
+    try
+    {
         const { name, email, password, age} = req.body
-        if(!name||!email||!password||!age){
-            res.status(400).json({
-                success:false,
-                message:"All Fields are Required"
-            })
-        }
+          /* if(!name||!email||!password||!age){
+               res.status(400).json({
+                   success:false,
+                   message:"All Fields are Required"
+              })
+           }*/
         const existinguser= await User.findOne({email})
 
             if(existinguser)
@@ -20,10 +22,11 @@ const registerUser = async(req, res) =>{
 
                 })
             }
+            const hashedpassword=await bcrypt.hash(password,10)
         const data = new User({
             name,
             email,
-            password,
+            password:hashedpassword,
             age
         })
 
@@ -34,12 +37,30 @@ const registerUser = async(req, res) =>{
             data: data
         })
 
-    }catch(error){
-        res.status(500).json({
-            success: false,
-            message: "Registraiton failed",
-            data: error
+    }catch(error)
+    {
+        if(error.response==="ValidationError")
+        {
+         return res.status(500).json({
+                success: false,
+                message: error.response.message,
+                
+          })
+        }
+        if(error.code===11000)
+        {
+          return res.status(500).json({
+                success: false,
+                message: "user Already exists",
+                
+          })
+        }
+         return res.status(500).json({
+                success: false,
+                message: error.message,
+                data:error.response,      
         })
+    
     }
 }
 
@@ -55,7 +76,8 @@ const loginUser=async(req,res)=>{
                 message:"The user not found"
             })
         }
-        if(user.password!=password)
+         const validpassword=await bcrypt.compare(password,user.password)
+        if(!validpassword)
         {
             return res.status(400).json({
                 success:false,
@@ -82,13 +104,13 @@ const loginUser=async(req,res)=>{
 const registerDonor = async(req, res) =>{
     try{
         const { name, email, password, age} = req.body
-        if(!name||!email||!password||!age){
-            res.status(400).json({
-                success:false,
-                message:"All Fields are Required"
-            })
-        }
-        const existinguser= await User.findOne({email})
+        // if(!name||!email||!password||!age){
+        //     res.status(400).json({
+        //         success:false,
+        //         message:"All Fields are Required"
+        //     })
+        // }
+        const existinguser= await Donor.findOne({email})
 
             if(existinguser)
             {
@@ -99,11 +121,12 @@ const registerDonor = async(req, res) =>{
 
                 })
             }
+             const hashedpassword=await bcrypt.hash(password,10)
         const data = new User({
             name,
             email,
-            password,
-            age
+            password:hashedpassword,
+            age,
         })
 
         await data.save()
@@ -114,10 +137,28 @@ const registerDonor = async(req, res) =>{
         })
 
     }catch(error){
-        res.status(500).json({
-            success: false,
-            message: "Registraiton failed",
-            data: error
+        if(error.response==="ValidationError")
+        {
+         return res.status(500).json({
+                success: false,
+                message: error.response.message,
+                
+          })
+        }
+        if(error.code===11000)
+        {
+         return res.status(500).json({
+                success: false,
+                message: "user Already exists",
+                
+         })
+        }
+    
+         return res.status(500).json({
+                success: false,
+                message: error.message,
+                data:error.response,
+                
         })
     }
 }
@@ -126,7 +167,7 @@ const loginDonor=async(req,res)=>{
     try
     {
         const {email,password}=req.body
-        const user=await User.findOne({email})
+        const donor=await Donor.findOne({email})
         if(!user)
         {
             return res.status(400).json({
@@ -134,7 +175,8 @@ const loginDonor=async(req,res)=>{
                 message:"The user not found"
             })
         }
-        if(user.password!=password)
+        const validpassword=await bcrypt.compare(password,donor.password)
+        if(!validpassword)
         {
             return res.status(400).json({
                 success:false,
@@ -146,11 +188,11 @@ const loginDonor=async(req,res)=>{
           success:true,
           message:"the login successful",
           userdata:{
-             name:user.name,
-             email:user.email,
-             id:user.id,
-             password:user.password,
-             age:user.age}
+             name:donor.name,
+             email:donor.email,
+             id:donor.id,
+             password:donor.password,
+             age:donor.age}
         })
     }
     catch(error){
@@ -158,4 +200,38 @@ const loginDonor=async(req,res)=>{
     }
 
 }
-module.exports = { registerUser, loginUser, registerDonor, loginDonor }
+const getusers=async(req,res)=>{
+        try{
+            const users=await User.find().select("-password")
+            res.status(200).json({
+                success:true,
+                message:"data fetched",
+                data:users
+            })
+        }
+        catch(error){
+            res.status(500).json({
+                success:false,
+                message:"Failed to fetch message",
+                error:error.message
+            })
+        }
+    }
+const getdonors=async(req,res)=>{
+        try{
+            const users=await User.find().select("-password")
+            res.status(200).json({
+                success:true,
+                message:"data fetched",
+                data:users
+            })
+        }
+        catch(error){
+            res.status(500).json({
+                success:false,
+                message:"Failed to fetch message",
+                error:error.message
+            })
+        }
+    }
+module.exports = { registerUser, loginUser, registerDonor, loginDonor ,getusers,getdonors}

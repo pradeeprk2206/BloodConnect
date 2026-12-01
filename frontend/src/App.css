@@ -1,6 +1,6 @@
 @import "tailwindcss";
 body{
-     background: linear-gradient(135deg, #f39494, #f4d1d1, #f39494);
+    background: linear-gradient(135deg, #b40404, #f19797, #b40404);
 }
 .landing-container {
   min-height: 100vh;
