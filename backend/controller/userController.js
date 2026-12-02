@@ -1,6 +1,9 @@
 const { User} = require("../models/user")
 const { Donor }= require("../models/user")
 const bcrypt=require("bcrypt")
+const jwt = require("jsonwebtoken");
+const dotenv = require("dotenv")
+dotenv.config()
 const registerUser = async(req, res) =>{
     try
     {
@@ -22,7 +25,7 @@ const registerUser = async(req, res) =>{
 
                 })
             }
-            const hashedpassword=await bcrypt.hash(password,10)
+            const hashedpassword=await bcrypt.hash(password,6)
         const data = new User({
             name,
             email,
@@ -84,10 +87,21 @@ const loginUser=async(req,res)=>{
                 message:"The password is wrong"
             })
         }
+          const token = jwt.sign(
+        {
+            id: user._id,
+            role: "user"
+        },
+        process.env.JWT_SECRET,{
+            expiresIn: "1d"
+        }
+    )
+    console.log(token)
        
         return res.status(200).json({
           success:true,
           message:"the login successful",
+          token:token,
           userdata:{
              name:user.name,
              email:user.email,
@@ -97,7 +111,7 @@ const loginUser=async(req,res)=>{
         })
     }
     catch(error){
-        console.log(Error)
+        console.log(error)
     }
 
 }
@@ -121,7 +135,7 @@ const registerDonor = async(req, res) =>{
 
                 })
             }
-             const hashedpassword=await bcrypt.hash(password,10)
+             const hashedpassword=await bcrypt.hash(password,6)
         const data = new User({
             name,
             email,
@@ -183,10 +197,21 @@ const loginDonor=async(req,res)=>{
                 message:"The password is wrong"
             })
         }
+          const token = jwt.sign(
+        {
+            id: user._id,
+            role: "user"
+        },
+        process.env.JWT_SECRET,{
+            expiresIn: "1d"
+        }
+    )
+    console.log(token)
        
         return res.status(200).json({
           success:true,
           message:"the login successful",
+          token:token,
           userdata:{
              name:donor.name,
              email:donor.email,
@@ -196,7 +221,7 @@ const loginDonor=async(req,res)=>{
         })
     }
     catch(error){
-        console.log(Error)
+        console.log(error)
     }
 
 }

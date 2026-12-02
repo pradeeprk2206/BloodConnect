@@ -53,4 +53,4 @@ const donorSchema = new mongoose.Schema({
 module.exports = {
   User: mongoose.model("User", userSchema),
   Donor: mongoose.model("Donor", donorSchema),
-};
+}; 
