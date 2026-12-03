@@ -48,7 +48,11 @@ const donorSchema = new mongoose.Schema({
        type:Number,
        required:true,
 
-    }
+    },
+   role:{
+       type:"String",
+       default:"user"
+   }
 })
 module.exports = {
   User: mongoose.model("User", userSchema),

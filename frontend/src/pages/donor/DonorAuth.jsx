@@ -16,12 +16,24 @@ function Login() {
     e.preventDefault();
     try {
       const response = await API .post("/api/users/logindonor", logindata);
-      if (response.data.success === true) {
-        alert("Login Successful");
-        navigate("/donor/DonorDashboard", { state: response.data.userdata });
+      console.log(response.data)
+        if(response.data.success === true){
+          
+          localStorage.setItem("token", response.data.token)
+        const decode=jwtDecode(response.data.token)
+        if(decode.role==="admin"){
+             alert("login success");
+        navigate("/donor/donordashboard", {state: response.data.user})}
+        
+        else{
+          alert("Login for user successfull")
+//navigate("/dashboard",{state:response.data.user})
+        }
       }
-    } catch (error) {
-      alert(error.response?.data?.message || "Login failed");
+    }
+    catch(error)
+    {
+      console.log(error.response.data || error.message);
     }
   };
 

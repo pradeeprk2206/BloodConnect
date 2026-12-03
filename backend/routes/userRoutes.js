@@ -15,5 +15,11 @@ router.get("/getUsers",
     authorizedrole("admin"),
     getusers
 )
+router.get("/getuserbyid",
+    authmiddleware,getusersById
+)
+router.get("/getdonorbyid",
+    authmiddleware,getdonorById
+)
 module.exports = router;
 
