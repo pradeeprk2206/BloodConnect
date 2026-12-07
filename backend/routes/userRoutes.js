@@ -1,11 +1,8 @@
 const express = require("express")
 const router = express.Router();
 
-const {registerUser, loginUser, loginDonor, registerDonor, getusers, getdonors} = require("../controller/userController")
-router.post("/registeruser",registerUser);
-router.post("/loginuser",loginUser);
-router.post("/registerdonor",registerDonor);
-router.post("/logindonor",loginDonor);
+const { getusers, getdonors,getusersById,getdonorsById} = require("../controller/userController")
+
 router.get("/getusers",getusers);
 router.get("/getdonors",getdonors);
 const authmiddleware = require("../middleware/authmiddleware");
@@ -19,7 +16,7 @@ router.get("/getuserbyid",
     authmiddleware,getusersById
 )
 router.get("/getdonorbyid",
-    authmiddleware,getdonorById
+    authmiddleware,getdonorsById
 )
 module.exports = router;
 

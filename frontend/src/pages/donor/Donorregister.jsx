@@ -13,7 +13,7 @@ function Donorregister() {
 
   const onSubmit2 = async (data) => {
     try {
-      const response = await API.post("/api/users/registerdonor", {
+      const response = await API.post("/api/auth/registerdonor", {
         name: data.username,
         email: data.email,
         password: data.password,

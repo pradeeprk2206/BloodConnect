@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import image from "../../assets/images.png";
 import API from "../../components/api";
+import { jwtDecode } from "jwt-decode";
 
 
 function Login() {
@@ -15,7 +16,8 @@ function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await API .post("/api/users/logindonor", logindata);
+      
+      const response = await API .post("/api/auth/logindonor", logindata);
       console.log(response.data)
         if(response.data.success === true){
           

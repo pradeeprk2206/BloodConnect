@@ -116,7 +116,7 @@ const loginUser=async(req,res)=>{
     }
 
 }
-const registerDonor = async(req, res) =>{
+const registerDonor = async(req, res,next) =>{
     try{
         const { name, email, password, age} = req.body
         // if(!name||!email||!password||!age){
@@ -131,13 +131,13 @@ const registerDonor = async(req, res) =>{
             {
                 res.status(409).json({
                     success:false,
-                    message:"user already exists",
+                    message:"Donor already exists",
                     data:email
 
                 })
             }
              const hashedpassword=await bcrypt.hash(password,6)
-        const data = new User({
+        const data = new Donor({
             name,
             email,
             password:hashedpassword,
@@ -164,7 +164,7 @@ const registerDonor = async(req, res) =>{
         {
          return res.status(500).json({
                 success: false,
-                message: "user Already exists",
+                message: "Donor Already exists",
                 
          })
         }
@@ -178,16 +178,16 @@ const registerDonor = async(req, res) =>{
     }
 }
 
-const loginDonor=async(req,res)=>{
+const loginDonor=async(req,res,next)=>{
     try
     {
         const {email,password}=req.body
         const donor=await Donor.findOne({email})
-        if(!user)
+        if(!donor)
         {
             return res.status(400).json({
                 success:false,
-                message:"The user not found"
+                message:"The donor not found"
             })
         }
         const validpassword=await bcrypt.compare(password,donor.password)
@@ -200,8 +200,8 @@ const loginDonor=async(req,res)=>{
         }
           const token = jwt.sign(
         {
-            id: user._id,
-            role: user.role
+            id: donor._id,
+            role: donor.role
         },
         process.env.JWT_SECRET,{
             expiresIn: "1d"

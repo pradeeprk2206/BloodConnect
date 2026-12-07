@@ -13,7 +13,7 @@ function Userregister() {
 
   const onSubmit2 = async (data) => {
     try {
-      const response = await API.post("/api/users/registeruser", {
+      const response = await API.post("/api/auth/registeruser", {
         name: data.username,
         email: data.email,
         password: data.password,
