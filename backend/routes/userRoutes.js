@@ -18,5 +18,10 @@ router.get("/getuserbyid",
 router.get("/getdonorbyid",
     authmiddleware,getdonorsById
 )
+router.patch("/updateuserprofile",
+    authmiddleware,
+    authorizedrole("admin"),
+    updateuserprofile
+)
 module.exports = router;
 
