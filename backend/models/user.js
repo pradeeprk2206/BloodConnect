@@ -24,6 +24,10 @@ const userSchema = new mongoose.Schema({
        required:true,
 
     }
+    ,profilePhotoKey:{
+      type:String,
+      default:null
+    }
 })
 const donorSchema = new mongoose.Schema({
     name:{
@@ -52,7 +56,11 @@ const donorSchema = new mongoose.Schema({
    role:{
         type:String,
        default:"user"
-   }
+   },
+   profilePhotoKey:{
+      type:String,
+      default:null
+    }
 })
 module.exports = {
   User: mongoose.model("User", userSchema),
