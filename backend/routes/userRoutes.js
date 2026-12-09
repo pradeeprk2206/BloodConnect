@@ -34,7 +34,7 @@ router.patch("/updatedonorprofile",
 
 router.post("/uploaduserprofilephoto",
     authmiddleware,
-    authorizedroles("admin","user"),
+    authorizedrole("admin","user"),
     upload.single("profilePhotoKey"),
     uploaduserprofilephoto
     
@@ -42,7 +42,7 @@ router.post("/uploaduserprofilephoto",
 
 router.post("/uploaddonorprofilephoto",
     authmiddleware,
-    authorizedroles("admin"),
+    authorizedrole("admin"),
     upload.single("profilePhotoKey"),
    uploaddonorprofilephoto
 )
