@@ -1,13 +1,18 @@
+const dns=require("node:dns")
+dns.setServers(["8.8.8.8","1.1.1.1"])
+
 const express = require("express")
 const cors = require("cors")
 const dotenv = require("dotenv")
 dotenv.config()
+const limiter=require("./middleware/ratelimitmiddleware")
 const connectDB = require("./config/db")
 connectDB()
 const userRoutes = require("./routes/userRoutes")
 const app = express()
 app.use(cors())
 app.use(express.json())
+app.use(limiter)
 const authRoutes=require("./routes/authroutes")
 const errormiddleware = require("./middleware/errorhandlingmiddleware")
 app.use("/api/users", userRoutes);

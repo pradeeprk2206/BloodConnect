@@ -17,25 +17,25 @@ function Login() {
     e.preventDefault();
     try {
       
-      const response = await API .post("/api/auth/logindonor", logindata);
+      const response = await API.post("/api/auth/logindonor", logindata);
       console.log(response.data)
         if(response.data.success === true){
           
           localStorage.setItem("token", response.data.token)
         const decode=jwtDecode(response.data.token)
-        if(decode.role==="admin"){
+        if(decode.role==="user"){
              alert("login success");
         navigate("/donor/donordashboard", {state: response.data.user})}
         
         else{
-          alert("Login for user successfull")
+          alert("Login for donor successfull")
 //navigate("/dashboard",{state:response.data.user})
         }
       }
     }
     catch(error)
     {
-      console.log(error.response.data || error.message);
+      console.log(error.response?.data || error.message);
     }
   };
 
