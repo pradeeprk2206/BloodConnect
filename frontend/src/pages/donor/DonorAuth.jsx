@@ -9,7 +9,7 @@ function Login() {
   const navigate = useNavigate();
   const [logindata, setLogindata] = useState({ email: "", password: "" });
 
-  function handlechange(e) {
+  function handlechange(e)  {
     setLogindata({ ...logindata, [e.target.name]: e.target.value });
   }
 
